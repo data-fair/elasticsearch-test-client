@@ -39,6 +39,21 @@ spec:
   restartPolicy: Never
 ```
 
+## Diagnosis
+
+`check.ts` prints a read-only diagnosis of the cluster: health, heap, old GC, circuit breakers and
+write/search rejections per node, and the largest indices referenced by no alias (a reindex in
+progress, or the leftover of a failed one). Given a pattern, it adds the indices, aliases, shards and
+settings (replicas, refresh) of the indices whose name contains it. It never writes to the cluster.
+
+```bash
+kubectl exec deploy/elasticsearch-test-client -- node check.ts
+kubectl exec deploy/elasticsearch-test-client -- node check.ts <pattern>
+```
+
+A parent breaker that trips on a node with a small heap while the others stay far from their limit
+points to that node's heap size, not to the size of the refused requests.
+
 ## Connect to Pod
 
 ```bash
