@@ -12,6 +12,5 @@ RUN npm ci
 COPY tsconfig.json ./
 COPY es.ts ./
 COPY index.ts ./
-COPY check.ts ./
 
 CMD ["node", "--disable-warning=ExperimentalWarning", "index.ts"]
